@@ -1,6 +1,6 @@
 {
-  "name": "rextea/simple-mcp-webmcp-for-wordpress",
-  "description": "Simple MCP - WebMCP for WordPress - Make your site agent-ready",
+  "name": "rextea/simple-mcp-tools-for-webmcp",
+  "description": "Simple MCP Tools for WebMCP - Make your site agent-ready",
   "type": "wordpress-plugin",
   "license": "GPL-2.0-or-later",
   "require-dev": {

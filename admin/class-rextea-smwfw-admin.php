@@ -48,7 +48,7 @@ class Rextea_SMWFW_Admin {
 	 * @return void
 	 */
 	public function enqueue_styles( $hook_suffix ) {
-		if ( 'settings_page_simple-mcp-webmcp-for-wordpress' !== $hook_suffix ) {
+		if ( 'settings_page_simple-mcp-tools-for-webmcp' !== $hook_suffix ) {
 			return;
 		}
 
@@ -67,10 +67,10 @@ class Rextea_SMWFW_Admin {
 	 */
 	public function add_plugin_admin_menu() {
 		add_options_page(
-			esc_html__( 'Simple MCP - WebMCP for WordPress', 'simple-mcp-webmcp-for-wordpress' ),
-			esc_html__( 'Simple MCP - WebMCP for WordPress', 'simple-mcp-webmcp-for-wordpress' ),
+			esc_html__( 'Simple MCP Tools for WebMCP', 'simple-mcp-tools-for-webmcp' ),
+			esc_html__( 'Simple MCP Tools for WebMCP', 'simple-mcp-tools-for-webmcp' ),
 			'manage_options',
-			'simple-mcp-webmcp-for-wordpress',
+			'simple-mcp-tools-for-webmcp',
 			array( $this, 'render_settings_page' )
 		);
 	}
@@ -87,42 +87,42 @@ class Rextea_SMWFW_Admin {
 			array( $this, 'sanitize_settings' )
 		);
 
-		add_settings_section( 'rextea_smwfw_general', esc_html__( 'General', 'simple-mcp-webmcp-for-wordpress' ), '__return_false', 'simple-mcp-webmcp-for-wordpress' );
-		add_settings_section( 'rextea_smwfw_content', esc_html__( 'Content Tools', 'simple-mcp-webmcp-for-wordpress' ), '__return_false', 'simple-mcp-webmcp-for-wordpress' );
-		add_settings_section( 'rextea_smwfw_navigation', esc_html__( 'Navigation & Structure', 'simple-mcp-webmcp-for-wordpress' ), '__return_false', 'simple-mcp-webmcp-for-wordpress' );
-		add_settings_section( 'rextea_smwfw_woocommerce', esc_html__( 'WooCommerce', 'simple-mcp-webmcp-for-wordpress' ), '__return_false', 'simple-mcp-webmcp-for-wordpress' );
-		add_settings_section( 'rextea_smwfw_advanced', esc_html__( 'Advanced', 'simple-mcp-webmcp-for-wordpress' ), '__return_false', 'simple-mcp-webmcp-for-wordpress' );
+		add_settings_section( 'rextea_smwfw_general', esc_html__( 'General', 'simple-mcp-tools-for-webmcp' ), '__return_false', 'simple-mcp-tools-for-webmcp' );
+		add_settings_section( 'rextea_smwfw_content', esc_html__( 'Content Tools', 'simple-mcp-tools-for-webmcp' ), '__return_false', 'simple-mcp-tools-for-webmcp' );
+		add_settings_section( 'rextea_smwfw_navigation', esc_html__( 'Navigation & Structure', 'simple-mcp-tools-for-webmcp' ), '__return_false', 'simple-mcp-tools-for-webmcp' );
+		add_settings_section( 'rextea_smwfw_woocommerce', esc_html__( 'WooCommerce', 'simple-mcp-tools-for-webmcp' ), '__return_false', 'simple-mcp-tools-for-webmcp' );
+		add_settings_section( 'rextea_smwfw_advanced', esc_html__( 'Advanced', 'simple-mcp-tools-for-webmcp' ), '__return_false', 'simple-mcp-tools-for-webmcp' );
 
-		$this->add_checkbox_field( 'enabled', 'rextea_smwfw_general', esc_html__( 'Enable WebMCP bridge', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_textarea_field( 'custom_site_description', 'rextea_smwfw_general', esc_html__( 'Custom site description', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'load_polyfill', 'rextea_smwfw_general', esc_html__( 'Load MCP-B polyfill from CDN', 'simple-mcp-webmcp-for-wordpress' ) );
+		$this->add_checkbox_field( 'enabled', 'rextea_smwfw_general', esc_html__( 'Enable WebMCP bridge', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_textarea_field( 'custom_site_description', 'rextea_smwfw_general', esc_html__( 'Custom site description', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'load_polyfill', 'rextea_smwfw_general', esc_html__( 'Load MCP-B polyfill from CDN', 'simple-mcp-tools-for-webmcp' ) );
 
 		add_settings_field(
 			'enabled_post_types',
-			esc_html__( 'Enabled post types', 'simple-mcp-webmcp-for-wordpress' ),
+			esc_html__( 'Enabled post types', 'simple-mcp-tools-for-webmcp' ),
 			array( $this, 'render_enabled_post_types_field' ),
-			'simple-mcp-webmcp-for-wordpress',
+			'simple-mcp-tools-for-webmcp',
 			'rextea_smwfw_content'
 		);
-		$this->add_checkbox_field( 'tool_search_content', 'rextea_smwfw_content', esc_html__( 'Enable search_content', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'tool_get_content', 'rextea_smwfw_content', esc_html__( 'Enable get_content', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'tool_list_taxonomies', 'rextea_smwfw_content', esc_html__( 'Enable list_terms', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'tool_get_site_info', 'rextea_smwfw_content', esc_html__( 'Enable get_site_info', 'simple-mcp-webmcp-for-wordpress' ) );
+		$this->add_checkbox_field( 'tool_search_content', 'rextea_smwfw_content', esc_html__( 'Enable search_content', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'tool_get_content', 'rextea_smwfw_content', esc_html__( 'Enable get_content', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'tool_list_taxonomies', 'rextea_smwfw_content', esc_html__( 'Enable list_terms', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'tool_get_site_info', 'rextea_smwfw_content', esc_html__( 'Enable get_site_info', 'simple-mcp-tools-for-webmcp' ) );
 
-		$this->add_checkbox_field( 'tool_get_menu', 'rextea_smwfw_navigation', esc_html__( 'Enable get_menu', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'tool_list_archives', 'rextea_smwfw_navigation', esc_html__( 'Enable list_archives', 'simple-mcp-webmcp-for-wordpress' ) );
+		$this->add_checkbox_field( 'tool_get_menu', 'rextea_smwfw_navigation', esc_html__( 'Enable get_menu', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'tool_list_archives', 'rextea_smwfw_navigation', esc_html__( 'Enable list_archives', 'simple-mcp-tools-for-webmcp' ) );
 
-		$this->add_checkbox_field( 'woocommerce_enabled', 'rextea_smwfw_woocommerce', esc_html__( 'Enable WooCommerce tools', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'tool_search_products', 'rextea_smwfw_woocommerce', esc_html__( 'Enable search_products', 'simple-mcp-webmcp-for-wordpress' ), true );
-		$this->add_checkbox_field( 'tool_get_product', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_product', 'simple-mcp-webmcp-for-wordpress' ), true );
-		$this->add_checkbox_field( 'tool_get_cart', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_cart', 'simple-mcp-webmcp-for-wordpress' ), true );
-		$this->add_checkbox_field( 'tool_get_product_categories', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_product_categories', 'simple-mcp-webmcp-for-wordpress' ), true );
+		$this->add_checkbox_field( 'woocommerce_enabled', 'rextea_smwfw_woocommerce', esc_html__( 'Enable WooCommerce tools', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'tool_search_products', 'rextea_smwfw_woocommerce', esc_html__( 'Enable search_products', 'simple-mcp-tools-for-webmcp' ), true );
+		$this->add_checkbox_field( 'tool_get_product', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_product', 'simple-mcp-tools-for-webmcp' ), true );
+		$this->add_checkbox_field( 'tool_get_cart', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_cart', 'simple-mcp-tools-for-webmcp' ), true );
+		$this->add_checkbox_field( 'tool_get_product_categories', 'rextea_smwfw_woocommerce', esc_html__( 'Enable get_product_categories', 'simple-mcp-tools-for-webmcp' ), true );
 
 		add_settings_field(
 			'max_results',
-			esc_html__( 'Max search results', 'simple-mcp-webmcp-for-wordpress' ),
+			esc_html__( 'Max search results', 'simple-mcp-tools-for-webmcp' ),
 			array( $this, 'render_number_field' ),
-			'simple-mcp-webmcp-for-wordpress',
+			'simple-mcp-tools-for-webmcp',
 			'rextea_smwfw_advanced',
 			array(
 				'key' => 'max_results',
@@ -130,8 +130,8 @@ class Rextea_SMWFW_Admin {
 				'max' => 50,
 			)
 		);
-		$this->add_checkbox_field( 'strip_html_content', 'rextea_smwfw_advanced', esc_html__( 'Strip HTML from content responses', 'simple-mcp-webmcp-for-wordpress' ) );
-		$this->add_checkbox_field( 'exclude_password_protected', 'rextea_smwfw_advanced', esc_html__( 'Exclude password-protected posts', 'simple-mcp-webmcp-for-wordpress' ) );
+		$this->add_checkbox_field( 'strip_html_content', 'rextea_smwfw_advanced', esc_html__( 'Strip HTML from content responses', 'simple-mcp-tools-for-webmcp' ) );
+		$this->add_checkbox_field( 'exclude_password_protected', 'rextea_smwfw_advanced', esc_html__( 'Exclude password-protected posts', 'simple-mcp-tools-for-webmcp' ) );
 	}
 
 	/**
@@ -216,13 +216,13 @@ class Rextea_SMWFW_Admin {
 
 		?>
 		<div class="wrap">
-			<h1><?php echo esc_html__( 'Simple MCP - WebMCP for WordPress', 'simple-mcp-webmcp-for-wordpress' ); ?></h1>
+			<h1><?php echo esc_html__( 'Simple MCP Tools for WebMCP', 'simple-mcp-tools-for-webmcp' ); ?></h1>
 			<nav class="nav-tab-wrapper rextea-smwfw-nav-tab-wrapper">
 				<?php foreach ( $tabs as $tab_slug => $tab ) : ?>
 					<?php
 					$tab_url = add_query_arg(
 						array(
-							'page' => 'simple-mcp-webmcp-for-wordpress',
+							'page' => 'simple-mcp-tools-for-webmcp',
 							'tab'  => $tab_slug,
 						),
 						admin_url( 'options-general.php' )
@@ -251,23 +251,23 @@ class Rextea_SMWFW_Admin {
 	private function get_settings_tabs() {
 		return array(
 			'general'      => array(
-				'label'    => esc_html__( 'General', 'simple-mcp-webmcp-for-wordpress' ),
+				'label'    => esc_html__( 'General', 'simple-mcp-tools-for-webmcp' ),
 				'sections' => array( 'rextea_smwfw_general' ),
 			),
 			'content'      => array(
-				'label'    => esc_html__( 'Content Tools', 'simple-mcp-webmcp-for-wordpress' ),
+				'label'    => esc_html__( 'Content Tools', 'simple-mcp-tools-for-webmcp' ),
 				'sections' => array( 'rextea_smwfw_content' ),
 			),
 			'navigation'   => array(
-				'label'    => esc_html__( 'Navigation & Structure', 'simple-mcp-webmcp-for-wordpress' ),
+				'label'    => esc_html__( 'Navigation & Structure', 'simple-mcp-tools-for-webmcp' ),
 				'sections' => array( 'rextea_smwfw_navigation' ),
 			),
 			'woocommerce'  => array(
-				'label'    => esc_html__( 'WooCommerce', 'simple-mcp-webmcp-for-wordpress' ),
+				'label'    => esc_html__( 'WooCommerce', 'simple-mcp-tools-for-webmcp' ),
 				'sections' => array( 'rextea_smwfw_woocommerce' ),
 			),
 			'advanced'     => array(
-				'label'    => esc_html__( 'Advanced', 'simple-mcp-webmcp-for-wordpress' ),
+				'label'    => esc_html__( 'Advanced', 'simple-mcp-tools-for-webmcp' ),
 				'sections' => array( 'rextea_smwfw_advanced' ),
 			),
 		);
@@ -289,13 +289,13 @@ class Rextea_SMWFW_Admin {
 		}
 
 		foreach ( $tabs[ $active_tab ]['sections'] as $section_id ) {
-			if ( ! empty( $wp_settings_sections['simple-mcp-webmcp-for-wordpress'][ $section_id ]['title'] ) ) {
-				echo '<h2>' . esc_html( $wp_settings_sections['simple-mcp-webmcp-for-wordpress'][ $section_id ]['title'] ) . '</h2>';
+			if ( ! empty( $wp_settings_sections['simple-mcp-tools-for-webmcp'][ $section_id ]['title'] ) ) {
+				echo '<h2>' . esc_html( $wp_settings_sections['simple-mcp-tools-for-webmcp'][ $section_id ]['title'] ) . '</h2>';
 			}
 
-			if ( ! empty( $wp_settings_fields['simple-mcp-webmcp-for-wordpress'][ $section_id ] ) ) {
+			if ( ! empty( $wp_settings_fields['simple-mcp-tools-for-webmcp'][ $section_id ] ) ) {
 				echo '<table class="form-table" role="presentation">';
-				do_settings_fields( 'simple-mcp-webmcp-for-wordpress', $section_id );
+				do_settings_fields( 'simple-mcp-tools-for-webmcp', $section_id );
 				echo '</table>';
 			}
 		}
@@ -308,7 +308,7 @@ class Rextea_SMWFW_Admin {
 	 */
 	public function render_admin_notices() {
 		$screen = get_current_screen();
-		if ( empty( $screen ) || 'settings_page_simple-mcp-webmcp-for-wordpress' !== $screen->id ) {
+		if ( empty( $screen ) || 'settings_page_simple-mcp-tools-for-webmcp' !== $screen->id ) {
 			return;
 		}
 
@@ -316,7 +316,7 @@ class Rextea_SMWFW_Admin {
 		if ( ! empty( $settings_updated ) ) {
 			?>
 			<div class="notice notice-success is-dismissible">
-				<p><?php echo esc_html__( 'Simple MCP settings saved.', 'simple-mcp-webmcp-for-wordpress' ); ?></p>
+				<p><?php echo esc_html__( 'Simple MCP Tools settings saved.', 'simple-mcp-tools-for-webmcp' ); ?></p>
 			</div>
 			<?php
 		}
@@ -337,7 +337,7 @@ class Rextea_SMWFW_Admin {
 			$key,
 			$label,
 			array( $this, 'render_checkbox_field' ),
-			'simple-mcp-webmcp-for-wordpress',
+			'simple-mcp-tools-for-webmcp',
 			$section,
 			array(
 				'key'          => $key,
@@ -360,7 +360,7 @@ class Rextea_SMWFW_Admin {
 			$key,
 			$label,
 			array( $this, 'render_textarea_field' ),
-			'simple-mcp-webmcp-for-wordpress',
+			'simple-mcp-tools-for-webmcp',
 			$section,
 			array( 'key' => $key )
 		);
@@ -406,7 +406,7 @@ class Rextea_SMWFW_Admin {
 		<?php
 
 		if ( 'woocommerce_enabled' === $key && ! $wc_available ) {
-			echo '<p class="description">' . esc_html__( 'WooCommerce not detected. Install WooCommerce to enable product tools.', 'simple-mcp-webmcp-for-wordpress' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'WooCommerce not detected. Install WooCommerce to enable product tools.', 'simple-mcp-tools-for-webmcp' ) . '</p>';
 		}
 	}
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall Simple MCP - WebMCP for WordPress.
+ * Uninstall Simple MCP Tools for WebMCP.
  *
  * @package Rextea_SMWFW
  */

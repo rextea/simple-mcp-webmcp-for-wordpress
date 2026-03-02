@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit bootstrap="tests/bootstrap.php" colors="true">
   <testsuites>
-    <testsuite name="Simple MCP - WebMCP for WordPress">
+    <testsuite name="Simple MCP Tools for WebMCP">
       <directory>tests</directory>
     </testsuite>
   </testsuites>

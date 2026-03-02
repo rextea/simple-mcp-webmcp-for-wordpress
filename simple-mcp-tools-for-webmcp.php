@@ -1,7 +1,7 @@
 <?php
 /**
- * Plugin Name: Simple MCP - WebMCP for WordPress
- * Plugin URI:  https://github.com/rextea/simple-mcp-webmcp-for-wordpress
+ * Plugin Name: Simple MCP Tools for WebMCP
+ * Plugin URI:  https://github.com/rextea/simple-mcp-tools-for-webmcp
  * Description: Make your WordPress site agent-ready. Exposes site capabilities as WebMCP tools that AI agents can discover and use via the W3C WebMCP standard.
  * Version:     1.0.0
  * Requires at least: 6.0
@@ -10,7 +10,7 @@
  * Author URI:  https://github.com/rextea
  * License:     GPL v2 or later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: simple-mcp-webmcp-for-wordpress
+ * Text Domain: simple-mcp-tools-for-webmcp
  * Domain Path: /languages
  */
 
@@ -20,7 +20,7 @@ define( 'REXTEA_SMWFW_VERSION', '1.0.0' );
 define( 'REXTEA_SMWFW_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'REXTEA_SMWFW_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 define( 'REXTEA_SMWFW_OPTION_KEY', 'rextea_smwfw_settings' );
-define( 'REXTEA_SMWFW_REST_NAMESPACE', 'simple-mcp-webmcp-for-wordpress/v1' );
+define( 'REXTEA_SMWFW_REST_NAMESPACE', 'simple-mcp-tools-for-webmcp/v1' );
 define( 'REXTEA_SMWFW_CONFIG_TRANSIENT', 'rextea_smwfw_config_cache' );
 
 require_once REXTEA_SMWFW_PLUGIN_DIR . 'includes/class-rextea-smwfw-loader.php';

@@ -1,4 +1,4 @@
-=== Simple MCP - WebMCP for WordPress ===
+=== Simple MCP Tools for WebMCP ===
 Contributors: rextea
 Tags: webmcp, ai, agents, mcp, woocommerce
 Requires at least: 6.0
@@ -12,14 +12,14 @@ Make your WordPress site agent-ready by exposing site capabilities as WebMCP too
 
 == Description ==
 
-Simple MCP - WebMCP for WordPress loads a frontend bridge that registers tools through `navigator.modelContext.registerTool()`.
+Simple MCP Tools for WebMCP loads a frontend bridge that registers tools through `navigator.modelContext.registerTool()`.
 The bridge consumes a public plugin REST config endpoint and exposes content/navigation tools, plus WooCommerce tools when enabled.
 
 == Installation ==
 
-1. Upload the `simple-mcp-webmcp-for-wordpress` folder to `/wp-content/plugins/`.
+1. Upload the `simple-mcp-tools-for-webmcp` folder to `/wp-content/plugins/`.
 2. Activate the plugin through the "Plugins" menu in WordPress.
-3. Configure options in **Settings > Simple MCP - WebMCP for WordPress**.
+3. Configure options in **Settings > Simple MCP Tools for WebMCP**.
 
 == FAQ ==
 
@@ -34,7 +34,7 @@ No. The tools target published/public content and never expose admin-only secret
 == Screenshots ==
 
 1. Settings page with tool toggles.
-2. Example `/wp-json/simple-mcp-webmcp-for-wordpress/v1/config` response.
+2. Example `/wp-json/simple-mcp-tools-for-webmcp/v1/config` response.
 
 == Changelog ==
 
